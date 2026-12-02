@@ -14,7 +14,8 @@ class LocalStorage {
   static String myImage = '';
   static String myName = '';
   static String myEmail = '';
-  static String myRole = '';
+  static const String appRole = 'customer';
+  static String myRole = appRole;
   static String image = '';
   static UserModel? user;
 
@@ -38,7 +39,8 @@ class LocalStorage {
     myImage = localStorage.getString(LocalStorageKeys.myImage) ?? '';
     myName = localStorage.getString(LocalStorageKeys.myName) ?? '';
     myEmail = localStorage.getString(LocalStorageKeys.myEmail) ?? '';
-    myRole = localStorage.getString(LocalStorageKeys.myRole) ?? '';
+    final storedRole = localStorage.getString(LocalStorageKeys.myRole) ?? '';
+    myRole = storedRole.isNotEmpty ? storedRole : appRole;
 
     appLog(userId, source: 'Local Storage');
   }
@@ -61,9 +63,9 @@ class LocalStorage {
     localStorage.setString(LocalStorageKeys.myImage, '');
     localStorage.setString(LocalStorageKeys.myName, '');
     localStorage.setString(LocalStorageKeys.myEmail, '');
-    localStorage.setString(LocalStorageKeys.myRole, '');
+    localStorage.setString(LocalStorageKeys.myRole, appRole);
     localStorage.setBool(LocalStorageKeys.isLogIn, false);
-    myRole = '';
+    myRole = appRole;
   }
 
   /// Save Selected Role
