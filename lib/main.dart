@@ -6,7 +6,7 @@ import 'package:flutter_code_structure/services/socket/socket_service.dart';
 
 import 'config/core/global_error_handler.dart';
 import 'config/dependency/dependency_injection.dart';
-import 'main.dart' as LocalStorage;
+import 'package:flutter_code_structure/services/storage/storage_services.dart';
 import 'myapp.dart';
 
 Future<void> main() async {
@@ -26,7 +26,7 @@ Future<void> init() async {
     dI.dependencies();
     await Future.wait([
       SystemChrome.setPreferredOrientations([.portraitUp, .portraitDown]),
-      LocalStorage.init(),
+      LocalStorage.getAllPrefData(),
     ]);
 
     // Future.delayed(const Duration(milliseconds: 300), () {

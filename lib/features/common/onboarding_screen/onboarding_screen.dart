@@ -67,7 +67,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      Get.offNamed(AppRoutes.roleSelection);
+      Get.offNamed(AppRoutes.signIn);
     }
   }
 

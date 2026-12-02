@@ -205,7 +205,7 @@ void logOutPopUp({VoidCallback? onConfirm}) {
                           onConfirm();
                         } else {
                           await LocalStorage.removeAllPrefData();
-                          Get.offAllNamed(AppRoutes.roleSelection);
+                          Get.offAllNamed(AppRoutes.signIn);
                           AppSnackbar.success(
                             title: 'Logged Out',
                             message: 'You have been logged out successfully.',
@@ -448,7 +448,7 @@ void showDeleteAccountPopUp({
                                     onConfirm(enteredPassword);
                                   } else {
                                     await LocalStorage.removeAllPrefData();
-                                    Get.offAllNamed(AppRoutes.roleSelection);
+                                    Get.offAllNamed(AppRoutes.signIn);
                                     AppSnackbar.success(
                                       title: 'Account Deleted',
                                       message:

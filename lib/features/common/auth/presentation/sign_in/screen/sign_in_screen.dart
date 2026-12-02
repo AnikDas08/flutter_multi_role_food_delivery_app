@@ -41,7 +41,7 @@ class SignInScreen extends StatelessWidget {
               if (Navigator.canPop(context)) {
                 Get.back();
               } else {
-                Get.offNamed(AppRoutes.roleSelection);
+                Get.offNamed(AppRoutes.onboarding);
               }
             },
           ),
